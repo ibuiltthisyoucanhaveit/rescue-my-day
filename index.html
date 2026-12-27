@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Rescue My Day • A free time planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3f8;color:#14213e;font:16px/1.45 system-ui,sans-serif;--blue:#234ee5;--line:#dce2ed;--muted:#526179}
+main{max-width:1080px;margin:auto;padding:22px 20px 48px}header,.bar,.actions,.line,.row,footer,.mini{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:18px;font-size:14px;font-weight:750}header span,footer{color:var(--muted);font-size:13px}header b{display:flex;align-items:center;gap:9px;letter-spacing:-.025em}
+.hero{position:relative;isolation:isolate;color:white;border-radius:24px;background:linear-gradient(105deg,#122152,#163bb4 64%,#325fff);padding:30px 36px;overflow:hidden}
+.hero svg{position:absolute;z-index:-1;right:4%;height:137%;top:-17%;transform:rotate(12deg)}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,66px);line-height:1.08;letter-spacing:-.06em;font-weight:850}
+.hero p{margin-top:10px;color:#edf2ff;font-size:17px;max-width:70%}.hero i{font-style:normal;color:#d6ff53}
+.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:18px;margin:18px 0;align-items:start}
+section,details{background:white;border:1px solid var(--line);border-radius:21px;padding:22px;min-width:0}
+h2{font-size:22px;letter-spacing:-.04em}h3{font-size:16px}button,select,input,textarea{font:inherit;color:inherit;border-radius:10px;border:1px solid #c5cee0;background:white;min-width:0;padding:9px}
+button,summary,select{cursor:pointer}button{font-size:14px;font-weight:700;color:var(--blue);padding:10px 12px;min-height:42px}
+button:hover{background:#edf1ff}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #6885ff;outline-offset:2px}
+.small,label,.tag{font-size:13px;color:var(--muted)}label,.tag{font-weight:650}label{display:block;min-width:0}input,select{width:100%;font-size:16px;min-height:43px;color:#13234d;font-weight:500}label input,label select{margin-top:5px}
+.range,.task{display:grid;grid-template-columns:1fr 1fr .85fr;gap:10px;margin:14px 0}.task{grid-template-columns:1.08fr .68fr 1fr;border-top:1px solid var(--line);padding:14px 0 0}.task .row{grid-column:1/-1}
+.task .row input{font-weight:680}.remove{flex-shrink:0;width:42px;background:#f2f5fa;color:#435579;border:none;font-size:21px;padding:3px}.add{width:100%;border-style:dashed}.solid{background:var(--blue);color:white;border:0}.solid:hover{background:#1736ab}
+.actions{flex-wrap:wrap;justify-content:flex-start;margin-top:14px}.actions button{flex:auto}
+#result{background:#101c3a;border:none;color:white;position:sticky;top:12px}#result .small{color:#bcc9e2}.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue)}
+#result .tag{color:#d5ff60}.focus{padding:16px;border-radius:14px;background:#d6ff64;color:#0d2042;margin:18px 0 14px}
+.focus strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.035em;margin:4px 0}.focus span{font-size:14px}.focus small{font-weight:850;letter-spacing:.13em;font-size:11px}
+.line{gap:14px;justify-content:flex-start;padding:14px 0;border-bottom:1px solid #314060}.line time{min-width:78px;line-height:1.5;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.line div{overflow-wrap:anywhere;flex:1;min-width:0}
+strong,.line b,#result p{overflow-wrap:anywhere}.line button,#result button{background:#213559;color:white;border-color:#435779}#result button:hover{background:#314978}#result .solid{color:#0b1741;background:#d6ff64}
+#result h3{margin-top:18px;color:#ffcf96}.spaced{margin-top:12px}.small b{color:inherit}.flag{background:#ffebd3;color:#712d00;border-radius:10px;padding:12px;margin-top:12px}
+#output{color:#14213e;margin-top:10px;width:100%;height:180px}.mini a{font-weight:650;font-size:14px;color:var(--blue);padding:6px 0}.mini{margin-top:16px;justify-content:flex-start;flex-wrap:wrap}
+#demo{padding:0 3px;min-height:28px;background:transparent;border:0;text-decoration:underline}#setup{font-size:14px;color:#334667;background:#e3ebff;padding:10px 14px;border-radius:12px;margin-top:14px}
+details{padding:17px 21px;margin-top:10px}summary{font-weight:700}details p,pre{font:15px/1.55 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}footer{margin-top:20px;flex-wrap:wrap}
+@media(max-width:840px){.grid{grid-template-columns:1fr}main{max-width:600px;padding:14px 12px 38px}.hero{padding:22px 18px}.hero svg{right:-32px;height:105%;top:-3%}.hero p{max-width:73%;font-size:15px}section{padding:16px}#result{position:static}header span{font-size:11px}.range,.task{gap:7px}input,select{padding:7px 4px}.task .row input{padding-left:10px}.hero h1{max-width:69%}header b{font-size:12px}button{min-height:44px}}
+@media(max-width:450px){.range,.task{grid-template-columns:1fr 1fr}.range label:last-child,.task label:nth-child(2){grid-column:1/-1}.hero svg{right:-46px;opacity:.8}header span{display:none}}
+@media print{header,#editor,.hero svg,.actions,.mini,#output,#notice,button,details,#setup,footer{display:none!important}.grid{display:block}.hero,#result,#result *{background:white!important;color:black!important}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<header><b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#234ee5" stroke-width="2" aria-hidden="true"><path d="M3 12h18v10H3zM1 7h22v5H1zM12 7v15M12 7C2 7 5-4 12 7c10-11 10 0 0 0"/></svg>I Built This. You Can Have It.</b><span>Free · No signup</span></header>
+<div class="hero">
+<svg viewBox="0 0 240 240" fill="none" aria-hidden="true"><circle cx="120" cy="120" r="107" stroke="#829cff" opacity=".35" stroke-width="2"/><circle cx="120" cy="120" r="86" stroke="#94abff" stroke-width="12" stroke-dasharray="2 7"/><path d="M120 34a86 86 0 0 1 75 128" stroke="#d6ff53" stroke-width="13" stroke-linecap="round"/><path d="m91 78 29 42 48-26" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="120" r="10" fill="#d6ff53"/></svg>
+<h1>Rescue <i>My Day</i></h1><p>Running late? Spot deadline clashes. See what can wait.</p>
+</div>
+<noscript>Open this file in a browser with JavaScript enabled to use the planner.</noscript>
+<div id="setup">Try the example first. Tap <button id="demo" data-delay="30">+30 min</button> to see what changes, or choose <b>Start fresh</b> for your own day.</div>
+<div class="grid">
+<section id="editor">
+<div class="bar"><h2>Time left today</h2><button id="reset">Start fresh</button></div>
+<div class="range"><label>Start at<input id="start" type="time" value="15:00"></label><label>End by<input id="end" type="time" value="16:30"></label><label>Gap between<select id="gap"><option value="0">None</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option></select></label></div>
+<div class="bar"><h2>Your tasks</h2><button id="jump" class="solid">See plan ↓</button></div>
+<p class="small spaced">Include travel in the minutes. A deadline is the latest finish time. Leave it blank to use the end of your day.</p>
+<div id="tasks"></div>
+<button class="add" id="add">+ Add a task</button>
+<div class="mini"><button id="example">Load example</button><button id="undo" hidden>Undo last change</button></div>
+</section>
+<section id="result" aria-label="Your plan">
+<div class="bar"><h2 tabindex="-1" id="planTitle">Your plan</h2><span class="tag" id="window"></span></div>
+<div class="actions"><button id="now">Start now</button><button data-delay="15">+15 min</button><button data-delay="30">+30 min</button></div>
+<p class="small spaced">Running late? Move the start forward. End time stays fixed.</p>
+<div aria-live="polite" id="plan"></div>
+<div class="actions"><button class="solid" id="copy">Copy plan</button><button id="print">Print</button></div>
+<p id="notice" class="small spaced" role="status"></p><textarea hidden readonly id="output" aria-label="Select plan to copy"></textarea>
+</section>
+</div>
+<details><summary>How the planner makes a choice</summary>
+<p>It tries to fit the most must-do tasks, then the most flexible tasks. For a tie, it picks the shorter total. It puts earlier deadlines first. If two must-dos compete, check which one matters to you and adjust priorities.</p>
+<p>All tasks can start anytime after your start time, in one block. This version covers one day with no fixed appointments inside the window. To protect a meeting, set the end time to when you need to leave. After each task, mark it done and set the start to your actual time. Gaps apply between remaining tasks.</p></details>
+<details><summary>Prefer to talk it out? Copy the optional AI prompt</summary>
+<p>The planner works offline without AI. To talk through a more complicated day, copy this prompt to a chat service you choose. Its own account, cost and privacy terms apply. Use made-up labels and leave out private details.</p>
+<pre id="prompt">Help me rescue the rest of today. Ask once for the current time, my hard stop, fixed appointments, must-dos, flexible tasks, deadlines, durations and travel. Let me answer in one messy paragraph. Ask about missing details that change the plan. Never invent travel times or opening hours.
+
+Protect fixed commitments. Count travel both ways when needed. Leave five minutes between tasks where possible. Check the math. Tell me what to do first, give me a timeline, then tell me what has to wait. If two commitments clash, show me the tradeoff and ask which to keep. When I say “running late,” ask for the new time and what’s done, then rebuild only the remaining plan. Don’t contact anyone or change my calendar.</pre><button id="copyPrompt">Copy prompt</button><p id="promptStatus" role="status"></p><textarea id="fallback" aria-label="Select prompt to copy" readonly hidden style="width:100%"></textarea></details>
+<details><summary>Privacy, reuse and support</summary><p>Tasks stay in this tab’s memory. Your browser requests the page from the host when you open the website. The planner never transmits your task entries or connects to an account. Reloading resets the plan. Use Copy plan to keep a copy. Your clipboard, browser and any hosting provider have their own privacy settings. Check times before relying on the plan. No ongoing support is promised.</p><pre id="licence">MIT License
+
+Copyright (c) 2026 Shane De Jesus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+<div class="mini"><a href="https://github.com/ibuiltthisyoucanhaveit/rescue-my-day" rel="noreferrer">View source on GitHub</a> <a href="index.html" download="Rescue-My-Day.html" id="saveApp">Save an offline copy</a></div><footer><b>The internet was supposed to be cool like this.</b><span>Rescue My Day &nbsp; v1.0.0 · MIT</span></footer>
+</main>
+<script id="engine">
+'use strict';
+// For every achievable finishing time, keep the best selection so far.
+// Earliest deadline order is feasible whenever a chosen subset is feasible
+// because every task can start at the beginning of the same window.
+function schedule(tasks, start, end, gap) {
+  const ordered = tasks.map((task,id)=>({...task,id,by:Math.min(task.by ?? end,end)}))
+                       .sort((a,b)=>a.by-b.by);
+  const states = new Map([[start, {score:0, items:[], finish:start}]]);
+  for (const task of ordered) {
+    for (const state of [...states.values()]) {
+      const from = state.finish + (state.items.length ? gap : 0);
+      const finish = from + task.minutes;
+      if (finish > task.by) continue;
+      const score = state.score + (task.must ? tasks.length + 1 : 1);
+      if ((states.get(finish)?.score ?? -1) >= score) continue;
+      states.set(finish, {score, finish, items:[...state.items, {...task,from,finish}]});
+    }
+  }
+  const best = [...states.values()].sort((a,b)=> b.score-a.score || a.finish-b.finish)[0];
+  const selected = new Set(best.items.map(t=>t.id));
+  return {...best, waiting:ordered.filter(t=>!selected.has(t.id))};
+}
+</script>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+if(location.protocol==='file:') $('saveApp').hidden=true;
+const node = (tag,content,cls)=>{
+  const el=document.createElement(tag);
+  if(content!=null) el.textContent=content;
+  if(cls) el.className=cls;
+  return el;
+};
+function minutes(v){return v ? 60*Number(v.slice(0,2))+Number(v.slice(3)) : null}
+function hhmm(n){return [Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function time(n){return (Math.floor(n/60)%12||12)+':'+hhmm(n).slice(3)+(n<720?' AM':' PM')}
+function now(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+const blank=()=>({name:'',duration:'20',must:false,due:''});
+const example=()=>({start:'15:00',end:'16:30',gap:'5',sample:true,tasks:[
+  {name:'Call the office',duration:'20',must:true,due:'16:00'},
+  {name:'Package pickup + travel',duration:'50',must:true,due:'17:00'},
+  {name:'Paperwork',duration:'45',must:false,due:''}
+]});
+let state=example(), historyStack=[], planText='';
+function remember(){
+  historyStack.push(JSON.stringify(state));
+  if(historyStack.length>40) historyStack.shift();
+  state.sample=false;
+}
+function edit(fn){remember();fn();draw()}
+function draw(){
+  for(const k of ['start','end','gap']) $(k).value=state[k];
+  $('tasks').replaceChildren();
+  state.tasks.forEach((task,i)=>{
+    const box=node('div',null,'task'), row=node('div',null,'row');
+    function field(key,label,type){
+      const input=node(type==='select'?'select':'input');
+      if(type==='select'){
+        input.append(new Option('Must do','true'),new Option('Flexible','false'));
+      }else input.type=type;
+      input.setAttribute('aria-label',label+' for task '+(i+1));
+      input.value=String(task[key]);
+      let changed=false;
+      input.onblur=()=>{changed=false};
+      input.oninput=()=>{
+        if(!changed){remember();changed=true}
+        task[key]=key==='must'?input.value==='true':input.value;
+        render();
+      };
+      if(key==='name')return input;
+      const wrap=node('label',label);wrap.append(input);return wrap;
+    }
+    const name=field('name','Name','text');
+    name.maxLength=100;name.placeholder='What needs doing?';
+    const remove=node('button','×','remove');
+    remove.setAttribute('aria-label','Remove task '+(i+1));
+    remove.onclick=()=>edit(()=>state.tasks.splice(i,1));
+    row.append(name,remove);
+    const duration=field('duration','Minutes','number');
+    Object.assign(duration.lastChild,{min:'1',max:'1439',step:'1'});
+    box.append(row,field('must','Priority','select'),duration,field('due','Finish by','time'));
+    $('tasks').append(box);
+  });
+  $('add').disabled=state.tasks.length>=30;
+  $('add').textContent=$('add').disabled?'30 tasks reached':'+ Add a task';
+  render();
+}
+function render(){
+  $('undo').hidden=!historyStack.length;$('setup').hidden=!state.sample;
+  const plan=$('plan'), start=minutes(state.start), end=minutes(state.end), gap=Number(state.gap);
+  plan.replaceChildren();$('notice').textContent='';$('output').hidden=true;$('output').value='';
+  $('copy').disabled=$('print').disabled=true;planText='';$('window').textContent='';
+  const warn=msg=>plan.append(node('p',msg,'flag'));
+  if(start===null||end===null||start>=end)return warn('Choose a start and a later end time on the same day.');
+  $('window').textContent=(end-start)+' min left';
+  if(!state.tasks.length)return warn('Add a task to start planning.');
+  if($('tasks').querySelector('input[type="time"]:invalid'))return warn('Complete the deadline or clear the field.');
+  const tasks=[];
+  for(const [i,t] of state.tasks.entries()){
+    if(!t.name.trim())return warn('Give task '+(i+1)+' a name or remove it.');
+    const duration=Number(t.duration);
+    if(!Number.isInteger(duration)||duration<1||duration>1439)return warn('Enter 1 to 1,439 whole minutes for task '+(i+1)+'.');
+    tasks.push({name:t.name.trim(),minutes:duration,by:minutes(t.due),must:t.must});
+  }
+  const {items,waiting,finish}=schedule(tasks,start,end,gap);
+  const lines=['Rescue My Day • '+time(start)+' – '+time(end)+' • '+gap+' min between tasks'];
+  const missed=waiting.filter(t=>t.must).length;
+  if(missed){
+    const message=missed===1?'One must-do won’t fit. Check the tradeoff below.':missed+' must-dos won’t fit. Check the tradeoff below.';
+    warn(message);lines.push(message);
+  }
+  if(items.length){
+    const top=node('div',null,'focus');
+    top.append(node('small','DO THIS FIRST'),node('strong',items[0].name),node('span',time(start)+' – '+time(items[0].finish)));
+    plan.append(top,node('p',items.length+' of '+tasks.length+' fit  ·  '+(end-finish)+' min spare at the end','small'));
+  }else{plan.append(node('p','Nothing fits yet. Extend your window or shorten a task.','spaced'));lines.push('No tasks fit.')}
+  for(const t of items){
+    const line=node('div',null,'line'),stamp=node('time',time(t.from)),description=node('div'),done=node('button','Done');
+    stamp.append(node('br'),node('span',time(t.finish),'small'));
+    const note=(t.must?'Must do':'Flexible')+' · '+t.minutes+' min';
+    description.append(node('b',t.name),node('p',note,'small'));
+    done.setAttribute('aria-label','Mark '+t.name+' done');
+    done.onclick=()=>{edit(()=>state.tasks.splice(t.id,1));$('notice').textContent='Removed from the list. Tap Start now to update the clock, or Undo last change to restore.'};
+    line.append(stamp,description,done);plan.append(line);
+    lines.push(time(t.from)+' – '+time(t.finish)+'  '+t.name+' ('+note+')');
+  }
+  if(waiting.length){
+    plan.append(node('h3','Outside this plan'));lines.push('Outside this plan');
+    for(const t of waiting){
+      const reason=t.by<=start?'Deadline has passed':t.by-start<t.minutes?'Too little time by '+time(t.by):'Competes for time before '+time(t.by);
+      const label=(t.must?'Must do':'Flexible')+' · '+t.minutes+' min · '+reason;
+      plan.append(node('p',t.name,'spaced'),node('p',label,'small'));lines.push(t.name+' — '+label);
+    }
+  }
+  planText=lines.join('\n');$('copy').disabled=$('print').disabled=false;
+}
+for(const k of ['start','end','gap']){
+  $(k).oninput=()=>{remember();state[k]=$(k).value;render()};
+}
+$('add').onclick=()=>{edit(()=>state.tasks.push(blank()));$('tasks').lastChild.querySelector('input').focus()};
+$('reset').onclick=()=>{const n=now();edit(()=>state={start:hhmm(n),end:hhmm(Math.min(1439,n+180)),gap:'5',sample:false,tasks:[blank()]});$('tasks').querySelector('input').focus()};
+$('example').onclick=()=>edit(()=>state=example());
+$('undo').onclick=()=>{if(historyStack.length){state=JSON.parse(historyStack.pop());draw()}};
+$('jump').onclick=()=>{$('planTitle').focus({preventScroll:true});$('result').scrollIntoView({block:'start'})};
+$('now').onclick=()=>edit(()=>state.start=hhmm(now()));
+document.querySelectorAll('[data-delay]').forEach(b=>b.onclick=()=>{
+  const n=minutes(state.start);
+  if(n===null||n+Number(b.dataset.delay)>1439){$('notice').textContent='Set a start time within this day.';return}
+  edit(()=>state.start=hhmm(n+Number(b.dataset.delay)));
+  if(b.id==="demo") $("jump").click();
+});
+async function copy(text,status,area){
+  area.hidden=true;
+  try{await navigator.clipboard.writeText(text);status.textContent='Copied.'}
+  catch{area.value=text;area.hidden=false;area.focus();area.select();status.textContent='Select the text and copy it manually.'}
+}
+$('copy').onclick=()=>copy(planText,$('notice'),$('output'));
+$('copyPrompt').onclick=()=>copy($('prompt').textContent,$('promptStatus'),$('fallback'));
+$('print').onclick=()=>window.print();
+draw();
+</script></body></html>
